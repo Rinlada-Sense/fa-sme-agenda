@@ -16,9 +16,9 @@
   padding-bottom:env(safe-area-inset-bottom,0px);
   color-scheme:light;
   --r0:#0e9bd0; --r0b:#0a7fb8;
-  --r1:#14b58a; --r1b:#0c9a74;
-  --r2:#ff9b14; --r2b:#ff8200;
-  --r3:#ff7ea0; --r3b:#ff6690;
+  --r1:#ff9b14; --r1b:#ff8200;
+  --r2:#ff7ea0; --r2b:#ff6690;
+  --r3:#14b58a; --r3b:#0c9a74;
   --blue:#4a76a3; --cyan:#2aa9d6; --ink:#1f2a37; --navy:#2d3a4a; --muted:#6b7a89;
   --line:#cfd8df; --ok:#14a36b; --bad:#e04a4a;
   --font:"Prompt","Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -354,8 +354,8 @@ html[data-lang="th"] .intro p{max-width:68ch}
 .si{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;flex:none}
 .si svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .si1{background:color-mix(in srgb,var(--r0) 16%,#fff);color:#0a6f9a}
-.si2{background:color-mix(in srgb,var(--r1) 16%,#fff);color:#0b7a5c}
-.si3{background:color-mix(in srgb,var(--r2) 18%,#fff);color:#a65800}
+.si2{background:color-mix(in srgb,var(--r3) 16%,#fff);color:#0b7a5c}
+.si3{background:color-mix(in srgb,var(--r1) 18%,#fff);color:#a65800}
 @media (max-width:860px){
   .intro{margin:0 auto 14px}
   .intro h2{font-size:20px;margin-bottom:8px}
@@ -425,7 +425,7 @@ html[data-lang="th"] body:not(.dragging-now) .cell.sel::after{content:"← ล�
   .cell::after{opacity:1}
   .tbtn.tmain{background:linear-gradient(90deg,#1679a8,var(--blue))}
   /* Room 3: deeper orange for orange text (pill text stays white, user choice) */
-  .card.r2 .rm,.card.r2 .meta .when{color:#a65800}
+  .card.r1 .rm,.card.r1 .meta .when{color:#a65800}
 }
 @media (min-width:1181px){
   .layout{grid-template-columns:340px 1fr}
@@ -527,7 +527,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
 (function(){
   var KEY='sme-expo-agenda-v2';
   var ROOMS=['Room 1','Room 2','Room 3','Room 4'];
-  var RCOL=['#0e9bd0','#14b58a','#ff9b14','#ff7ea0'];
+  var RCOL=['#0e9bd0','#ff9b14','#ff7ea0','#14b58a'];
   // Slot times per day. Day 2 starts at 10.00 with one long morning block, so its slots 1 and 2 share one label.
   var SLOTS_BY={1:['9.00 –<br>10.30','10.45 –<br>12.15','13.00 –<br>14.30','14.45 –<br>16.15','16.30 –<br>18.00'],
                2:['10.00 –<br>12.15','','13.00 –<br>14.30','14.45 –<br>16.15','16.30 –<br>18.00']};
@@ -536,11 +536,11 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
   var SLOTS=SLOTS_BY[1],SLOTTXT=SLOTTXT_BY[1];   // the day on screen; setDay() switches them
   var GR=[2,3,5,6,7]; // grid row for each slot
   var DAYS={1:{title:'AGENDA DAY 1',date:'18 DEC',full:'18 Dec'},2:{title:'AGENDA DAY 2',date:'19 DEC',full:'19 Dec'}};
-  var ROOMV={en:['Sasin Hall, 9th floor','Room 723, 7th floor','Room 821, 8th floor','Room 822, 8th floor'],
-             th:['Sasin Hall ชั้น 9','Room 723 ชั้น 7','Room 821 ชั้น 8','Room 822 ชั้น 8']};
+  var ROOMV={en:['Sasin Hall, 9th floor','Room 821, 8th floor','Room 822, 8th floor','Room 723, 7th floor'],
+             th:['Sasin Hall ชั้น 9','Room 821 ชั้น 8','Room 822 ชั้น 8','Room 723 ชั้น 7']};
 
   // Agenda data, synced from the Google Sheet (Sessions + Speakers tabs). id = the sheet's Session ID.
-  // room 0-3, slot 0-4 (start), span = number of slots, lvl '' = no level shown, lap 1 = laptop required.
+  // room 0-3, slot 0-4 (start), span = number of slots, lvl '' = no level shown, lap 1 = laptop required, 2 = tablet or laptop preferred.
   var SPK={
     SP01:['ดร.จุฑาวรรณ กรรณสูต ทองบริสุทธิ์','Lecturer, Sasin School of Management'],
     SP02:['ถนอม เกตุเอม','เจ้าของเพจ TaxBugnoms'],
@@ -553,9 +553,9 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
     SP09:['วรพจน์ กิ่งแก้วก้านทอง','Head of Investment, Beacon Venture Capital'],
     SP10:['สุทธิณี เทพปรียะพล','AI Enablement & SME Transformation, FlowAccount'],
     SP11:['อธิวุฒิ พันธุ์ปรีชากิจ','Senior Associate, Chandler Mori Hamada'],
-    SP12:['จิดาภา ประยูรรัตน์','Founder & CEO, ASAP Project'],
+    SP12:['จิดาภา ประยูรรัตน์','Founder & CEO, ASAP Project Co., Ltd.'],
     SP13:['วงศกร นิมมิต','เจ้าของเพจ บริหารงานแบบคนไอที'],
-    SP14:['ณัฐพิชญ์ รัตน์ปุณภพ','Senior Product Specialist, FlowAccount'],
+    SP14:['ณัฐพิชญ์ รัตน์ปุนภพ','Senior Product Specialist, FlowAccount'],
     SP15:['พัชรี พาตินธุ','Senior Product Specialist, FlowAccount'],
     SP16:['กานต์ โชครุ่งธรานนท์','Chief of Staff, FlowAccount'],
     SP17:['พิมพ์ใจ อริจักรวุธ','CEO, DEXTA Consulting Co., Ltd.'],
@@ -572,41 +572,46 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
     SP28:['เต็มศิริ สุจริตจันทร์','CEO, AccelWise'],
     SP29:['วัชระ สระสินกุล','Founder, AI Film Director, Creative Strategist, Digital Marketing Expert, Trouble Wine Studio'],
     SP30:['จุฑาทิพย์ สุขสุเพิ่ม','AI instructor, AI Specialist, Trouble Wine Studio'],
-    SP31:['ธนะสิษฐ์ ใจเพชรน้ำทิพย์','Founder, MuchRoom Consultancy']
+    SP31:['ธนะสิษฐ์ ใจเพชรน้ำทิพย์','Founder, MuchRoom Consultancy'],
+    SP32:['ปกรณ์ เต็มใจ','Canvassador, Canva Thailand'],
+    SP33:['ดร.ณภัทร จาตุศรีพิทักษ์','Founder & CEO, Siametrics Consulting'],
+    SP34:['ธิติ คุณาจิตพิมล','Co-Founder, ASAP Project Co., Ltd.'],
+    SP35:['นิติสรณ์ เป็นบุญ','Domain Expert, FlowAccount'],
+    SP36:['ยอด ชินสุภัคกุล','CEO, LINE MAN Wongnai']
   };
   var S=[
     {id:'D1-01',day:1,room:0,slot:0,span:1,tag:'Strategy',lvl:'',lap:0,sp:['SP01'],t:'Strategic Growth in Digital Economy: เข้าใจเกมธุรกิจยุคดิจิทัล สร้างโอกาสเติบโตให้ SME'},
-    {id:'D1-02',day:1,room:0,slot:1,span:1,tag:'',lvl:'',lap:0,sp:[],t:'Classroom from Canva'},
-    {id:'D1-03',day:1,room:0,slot:2,span:1,tag:'',lvl:'',lap:0,sp:[],t:'Coming Soon'},
+    {id:'D1-02',day:1,room:0,slot:1,span:1,tag:'Sales & Marketing',lvl:'',lap:2,sp:['SP32'],t:'Canva AI for SMEs: สร้างแบรนด์ให้แตกต่าง ทำงานให้คล่องตัว ฉบับเจ้าของธุรกิจ'},
+    {id:'D1-03',day:1,room:0,slot:2,span:1,tag:'Strategy',lvl:'',lap:0,sp:['SP33'],t:'เกมธุรกิจเปลี่ยนไปเมื่อมี AI: สิ่งที่เจ้าของ SME ต้องรู้และเตรียมพร้อม เพื่อแข่งขันได้ในยุคใหม่'},
     {id:'D1-04',day:1,room:0,slot:3,span:1,tag:'Tax & Legal',lvl:'',lap:0,sp:['SP02'],t:'ภาษี 101 สำหรับเจ้าของกิจการ: รู้เรื่องภาษี จัดการเงินส่วนตัวกับธุรกิจให้ถูกต้อง'},
     {id:'D1-05',day:1,room:0,slot:4,span:1,tag:'Sales & Marketing',lvl:'',lap:0,sp:['SP03'],t:'สร้างทีมขายให้เป็นระบบ เพิ่มยอดขาย โดยไม่ต้องลงไปขายเองฉบับมือใหม่'},
-    {id:'D1-06',day:1,room:1,slot:0,span:1,tag:'Strategy',lvl:'',lap:0,sp:['SP04'],t:'กลยุทธ์ภาคปฏิบัติ 2.0: วางกลยุทธ์ให้ชัด ทำให้ได้ผลในยุค AI'},
-    {id:'D1-07',day:1,room:1,slot:1,span:1,tag:'People',lvl:'',lap:0,sp:['SP05'],t:'Behavioural Science for SMEs: เข้าใจพฤติกรรมคน สื่อสารให้ตรงใจ สร้างผลลัพธ์ให้ธุรกิจ'},
-    {id:'D1-08',day:1,room:1,slot:2,span:1,tag:'Tax & Legal',lvl:'',lap:0,sp:['SP06', 'SP07'],t:'เคล็ดลับ Holding Company ที่ SME ก็ทำได้: ประหยัดภาษี วางโครงสร้างธุรกิจ พร้อมขยายกิจการ'},
-    {id:'D1-09',day:1,room:1,slot:3,span:1,tag:'People',lvl:'',lap:0,sp:['SP08'],t:'The Power of Culture: ถอดบทเรียนองค์กรระดับโลก สร้างทีมที่พร้อมเติบโตและเปลี่ยนแปลง'},
-    {id:'D1-10',day:1,room:1,slot:4,span:1,tag:'Accounting & Finance',lvl:'',lap:0,sp:['SP09'],t:'เข้าใจการประเมินมูลค่า SME เตรียมธุรกิจให้พร้อมรับการลงทุนจาก VC'},
-    {id:'D1-11',day:1,room:2,slot:0,span:1,tag:'Technology & AI',lvl:'Beginner',lap:1,sp:['SP10'],t:'AI 101 สำหรับเจ้าของธุรกิจ: รู้จัก AI Agent และ Automation พร้อมใช้งานจริง'},
-    {id:'D1-12',day:1,room:2,slot:1,span:1,tag:'Tax & Legal',lvl:'',lap:0,sp:['SP11'],t:'จ้างคนให้ถูก เลิกจ้างให้เป็น: กฎหมายแรงงานที่เจ้าของธุรกิจต้องรู้'},
-    {id:'D1-13',day:1,room:2,slot:2,span:1,tag:'Technology & AI',lvl:'',lap:0,sp:['SP12'],t:'AI Transformation: เสริมทักษะคน ปรับกระบวนการ เตรียมองค์กรให้พร้อมทำงานร่วมกับ AI'},
-    {id:'D1-14',day:1,room:2,slot:3,span:2,tag:'Technology & AI',lvl:'Beginner',lap:1,sp:['SP13'],t:'สร้างผู้ช่วยจัดการเอกสารการเงิน จัดการบิลและใบเสร็จอัตโนมัติด้วย AI'},
-    {id:'D1-15',day:1,room:3,slot:0,span:1,tag:'Accounting & Finance',lvl:'',lap:1,sp:['SP14', 'SP15'],t:'Payroll 101: จัดการเงินเดือนพนักงานด้วยตัวเอง ตั้งแต่คำนวณเงินเดือนจนถึงจ่ายจริง'},
-    {id:'D1-16',day:1,room:3,slot:1,span:1,tag:'Accounting & Finance',lvl:'',lap:0,sp:['SP16'],t:'รู้ทันสุขภาพธุรกิจ ปรับการเงินให้แข็งแรงในยุคที่ไม่แน่นอน'},
-    {id:'D1-17',day:1,room:3,slot:2,span:1,tag:'Sales & Marketing',lvl:'',lap:0,sp:['SP17'],t:'เปิดตลาดจีนยุคใหม่: กลยุทธ์เข้าถึงลูกค้าจีน ขยายโอกาสให้แบรนด์ไทย'},
-    {id:'D1-18',day:1,room:3,slot:3,span:2,tag:'Technology & AI',lvl:'Intermediate',lap:1,sp:['SP18'],t:'สร้าง Mini App ใช้เองในบริษัท: จากไอเดียสู่เครื่องมือใช้งานจริงแบบไม่ต้องเขียนโค้ด'},
+    {id:'D1-06',day:1,room:3,slot:0,span:1,tag:'Strategy',lvl:'',lap:0,sp:['SP04'],t:'กลยุทธ์ภาคปฏิบัติ 2.0: วางกลยุทธ์ให้ชัด ทำให้ได้ผลในยุค AI'},
+    {id:'D1-07',day:1,room:3,slot:1,span:1,tag:'People',lvl:'',lap:0,sp:['SP05'],t:'Behavioural Science for SMEs: เข้าใจพฤติกรรมคน สื่อสารให้ตรงใจ สร้างผลลัพธ์ให้ธุรกิจ'},
+    {id:'D1-08',day:1,room:3,slot:2,span:1,tag:'Tax & Legal',lvl:'',lap:0,sp:['SP06', 'SP07'],t:'เคล็ดลับ Holding Company ที่ SME ก็ทำได้: ประหยัดภาษี วางโครงสร้างธุรกิจ พร้อมขยายกิจการ'},
+    {id:'D1-09',day:1,room:3,slot:3,span:1,tag:'People',lvl:'',lap:0,sp:['SP08'],t:'The Power of Culture: ถอดบทเรียนองค์กรระดับโลก สร้างทีมที่พร้อมเติบโตและเปลี่ยนแปลง'},
+    {id:'D1-10',day:1,room:3,slot:4,span:1,tag:'Accounting & Finance',lvl:'',lap:0,sp:['SP09'],t:'เข้าใจการประเมินมูลค่า SME เตรียมธุรกิจให้พร้อมรับการลงทุนจาก VC'},
+    {id:'D1-11',day:1,room:1,slot:0,span:1,tag:'Technology & AI',lvl:'Beginner',lap:1,sp:['SP10'],t:'AI 101 สำหรับเจ้าของธุรกิจ: รู้จัก AI Agent และ Automation พร้อมใช้งานจริง'},
+    {id:'D1-12',day:1,room:1,slot:1,span:1,tag:'Tax & Legal',lvl:'',lap:0,sp:['SP11'],t:'จ้างคนให้ถูก เลิกจ้างให้เป็น: กฎหมายแรงงานที่เจ้าของธุรกิจต้องรู้'},
+    {id:'D1-13',day:1,room:1,slot:2,span:1,tag:'Technology & AI',lvl:'',lap:0,sp:['SP12', 'SP34'],t:'AI Transformation: เสริมทักษะคน ปรับกระบวนการ เตรียมองค์กรให้พร้อมทำงานร่วมกับ AI'},
+    {id:'D1-14',day:1,room:1,slot:3,span:2,tag:'Technology & AI',lvl:'Beginner',lap:1,sp:['SP13'],t:'สร้างผู้ช่วยจัดการเอกสารการเงิน จัดการบิลและใบเสร็จอัตโนมัติด้วย AI'},
+    {id:'D1-15',day:1,room:2,slot:0,span:1,tag:'Accounting & Finance',lvl:'',lap:1,sp:['SP15', 'SP35'],t:'Payroll 101: จัดการเงินเดือนพนักงานด้วยตัวเอง ตั้งแต่คำนวณเงินเดือนจนถึงจ่ายจริง'},
+    {id:'D1-16',day:1,room:2,slot:1,span:1,tag:'Accounting & Finance',lvl:'',lap:0,sp:['SP16'],t:'รู้ทันสุขภาพธุรกิจ ปรับการเงินให้แข็งแรงในยุคที่ไม่แน่นอน'},
+    {id:'D1-17',day:1,room:2,slot:2,span:1,tag:'Sales & Marketing',lvl:'',lap:0,sp:['SP17'],t:'เปิดตลาดจีนยุคใหม่: กลยุทธ์เข้าถึงลูกค้าจีน ขยายโอกาสให้แบรนด์ไทย'},
+    {id:'D1-18',day:1,room:2,slot:3,span:2,tag:'Technology & AI',lvl:'Intermediate',lap:1,sp:['SP18'],t:'สร้าง Mini App ใช้เองในบริษัท: จากไอเดียสู่เครื่องมือใช้งานจริงแบบไม่ต้องเขียนโค้ด'},
     {id:'D2-01',day:2,room:0,slot:0,span:2,tag:'Tax & Legal',lvl:'',lap:0,sp:['SP19'],t:'รู้ทันเกมภาษี: เปิดกลยุทธ์วางแผนภาษี ช่วย SME ประหยัดเงินหลักล้าน'},
     {id:'D2-02',day:2,room:0,slot:2,span:1,tag:'Technology & AI',lvl:'',lap:0,sp:['SP20'],t:'Small Team, Army of AI: ทีมเล็กสู้รายใหญ่ได้อย่างไร เมื่อมี AI เป็นกำลังพล'},
     {id:'D2-03',day:2,room:0,slot:3,span:1,tag:'Sales & Marketing',lvl:'',lap:0,sp:['SP21'],t:'AI for Marketing: ให้ AI เป็นผู้ช่วยการตลาด วางกลยุทธ์และลงมือทำให้ได้ผล'},
-    {id:'D2-04',day:2,room:0,slot:4,span:1,tag:'Strategy',lvl:'',lap:0,sp:['SP22'],t:'Fireside Chat: The CEO Playbook 2027 Build Strong. Adapt Fast. Scale Smart with AI.'},
-    {id:'D2-05',day:2,room:1,slot:0,span:2,tag:'People',lvl:'',lap:0,sp:['SP23', 'SP24'],t:'From Owner-Led to Team-Led: ออกแบบองค์กรให้ทีมบริหารและขับเคลื่อนธุรกิจได้ด้วยตัวเอง'},
-    {id:'D2-06',day:2,room:1,slot:2,span:1,tag:'Tax & Legal',lvl:'',lap:0,sp:['SP25'],t:'ทำธุรกิจกับใครก็ควรรู้! วางสัญญาอย่างไรกับลูกค้า คู่ค้า และหุ้นส่วน ไม่ให้เกิดปัญหาภายหลัง'},
-    {id:'D2-07',day:2,room:1,slot:3,span:1,tag:'Tax & Legal',lvl:'',lap:0,sp:['SP26'],t:'เป็นเจ้าของบริษัทต้องรู้อะไรบ้าง? ความรับผิดและความเสี่ยงทางกฎหมายที่กรรมการ SME มักมองข้าม'},
-    {id:'D2-08',day:2,room:1,slot:4,span:1,tag:'Accounting & Finance',lvl:'',lap:0,sp:['SP27'],t:'รู้ทันกระแสเงินสด วางแผนบริหารเงินให้ธุรกิจอยู่รอดอย่างมืออาชีพ'},
-    {id:'D2-09',day:2,room:2,slot:0,span:2,tag:'Technology & AI',lvl:'Intermediate',lap:1,sp:['SP10'],t:'Always-on AI Agent: สร้างผู้ช่วยอัจฉริยะสำหรับงานหลังบ้าน'},
-    {id:'D2-10',day:2,room:2,slot:2,span:1,tag:'Sales & Marketing',lvl:'',lap:0,sp:['SP28'],t:'Customer Retention Playbook: รู้ทันสัญญาณลูกค้าหายเปลี่ยนความเสี่ยงให้เป็นโอกาสสร้างรายได้'},
-    {id:'D2-11',day:2,room:2,slot:3,span:2,tag:'Technology & AI',lvl:'Beginner',lap:1,sp:['SP29', 'SP30'],t:'AI Content Studio ฉบับเจ้าของ: สร้างภาพและคลิปสั้นโปรโมตสินค้าเองด้วย AI ลดต้นทุนโปรดักชัน'},
-    {id:'D2-12',day:2,room:3,slot:0,span:2,tag:'Technology & AI',lvl:'Beginner',lap:1,sp:['SP31'],t:'บริหารสต็อกให้แม่นขึ้นด้วย AI: คาดการณ์สินค้าและวางแผนสั่งซื้อ ให้เงินไม่จมฉบับเจ้าของธุรกิจ'},
-    {id:'D2-13',day:2,room:3,slot:2,span:1,tag:'',lvl:'',lap:0,sp:[],t:'Classroom from LINE for Business'},
-    {id:'D2-14',day:2,room:3,slot:3,span:2,tag:'Accounting & Finance',lvl:'',lap:1,sp:['SP14', 'SP15'],t:'เริ่มต้นทำบัญชีเป็นใน 3 ชั่วโมงด้วย FlowAccount และ AI'}
+    {id:'D2-04',day:2,room:0,slot:4,span:1,tag:'Strategy',lvl:'',lap:0,sp:['SP36', 'SP22'],t:'Fireside Chat: The CEO Playbook 2027 Build Strong. Adapt Fast. Scale Smart with AI.'},
+    {id:'D2-05',day:2,room:3,slot:0,span:2,tag:'People',lvl:'',lap:0,sp:['SP23', 'SP24'],t:'From Owner-Led to Team-Led: ออกแบบองค์กรให้ทีมบริหารและขับเคลื่อนธุรกิจได้ด้วยตัวเอง'},
+    {id:'D2-06',day:2,room:3,slot:2,span:1,tag:'Tax & Legal',lvl:'',lap:0,sp:['SP25'],t:'ทำธุรกิจกับใครก็ควรรู้! วางสัญญาอย่างไรกับลูกค้า คู่ค้า และหุ้นส่วน ไม่ให้เกิดปัญหาภายหลัง'},
+    {id:'D2-07',day:2,room:3,slot:3,span:1,tag:'Tax & Legal',lvl:'',lap:0,sp:['SP26'],t:'เป็นเจ้าของบริษัทต้องรู้อะไรบ้าง? ความรับผิดและความเสี่ยงทางกฎหมายที่กรรมการ SME มักมองข้าม'},
+    {id:'D2-08',day:2,room:3,slot:4,span:1,tag:'Accounting & Finance',lvl:'',lap:0,sp:['SP27'],t:'รู้ทันกระแสเงินสด วางแผนบริหารเงินให้ธุรกิจอยู่รอดอย่างมืออาชีพ'},
+    {id:'D2-09',day:2,room:1,slot:0,span:2,tag:'Technology & AI',lvl:'Intermediate',lap:1,sp:['SP10'],t:'Always-on AI Agent: สร้างผู้ช่วยอัจฉริยะสำหรับงานหลังบ้าน'},
+    {id:'D2-10',day:2,room:1,slot:2,span:1,tag:'Sales & Marketing',lvl:'',lap:0,sp:['SP28'],t:'Customer Retention Playbook: รู้ทันสัญญาณลูกค้าหายเปลี่ยนความเสี่ยงให้เป็นโอกาสสร้างรายได้'},
+    {id:'D2-11',day:2,room:1,slot:3,span:2,tag:'Technology & AI',lvl:'Beginner',lap:1,sp:['SP29', 'SP30'],t:'AI Content Studio ฉบับเจ้าของ: สร้างภาพและคลิปสั้นโปรโมตสินค้าเองด้วย AI ลดต้นทุนโปรดักชัน'},
+    {id:'D2-12',day:2,room:2,slot:0,span:2,tag:'Technology & AI',lvl:'Beginner',lap:1,sp:['SP31'],t:'บริหารสต็อกให้แม่นขึ้นด้วย AI: คาดการณ์สินค้าและวางแผนสั่งซื้อ ให้เงินไม่จมฉบับเจ้าของธุรกิจ'},
+    {id:'D2-13',day:2,room:2,slot:2,span:1,tag:'',lvl:'',lap:0,sp:[],t:'Classroom from LINE for Business'},
+    {id:'D2-14',day:2,room:2,slot:3,span:2,tag:'Accounting & Finance',lvl:'',lap:1,sp:['SP14', 'SP15'],t:'เริ่มต้นทำบัญชีเป็นใน 3 ชั่วโมงด้วย FlowAccount และ AI'}
   ];
   // a slot where no session starts (Day 2, 10.45) is only ever covered by a longer session
   function liveSlot(d,i){return S.some(function(x){return x.day===d&&x.slot===i})}
@@ -617,7 +622,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
   try{var lv=localStorage.getItem(LANG_KEY);if(lv==='th'||lv==='en')lang=lv}catch(e){}
   var L={
     en:{
-      day:'Day', myDay:'My Day', time:'Time', venue:'Sasin School of Management', laptop:'Laptop required',
+      day:'Day', myDay:'My Day', time:'Time', venue:'Sasin School of Management', laptop:'Laptop required', laptopPref:'Tablet or laptop preferred',
       lunch:'Lunch Break (12.15 - 13.00)', langName:'ENG', langAria:'Switch to Thai',
       planned:function(n){return n+' of 5 planned'},
       count:function(n){return n+' session'+(n===1?'':'s')},
@@ -660,7 +665,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
       removeAria:'Remove session'
     },
     th:{
-      day:'Day', myDay:'My Day', time:'เวลา', venue:'Sasin School of Management', laptop:'นำโน้ตบุ๊กมาด้วย',
+      day:'Day', myDay:'My Day', time:'เวลา', venue:'Sasin School of Management', laptop:'นำโน้ตบุ๊กมาด้วย', laptopPref:'แนะนำให้นำแท็บเล็ตหรือโน้ตบุ๊กมา',
       lunch:'พักกลางวัน (12.15 - 13.00)', langName:'ไทย', langAria:'เปลี่ยนเป็นภาษาอังกฤษ',
       planned:function(n){return 'เลือกแล้ว '+n+' จาก 5 ช่วง'},
       count:function(n){return n+' หัวข้อ'},
@@ -755,8 +760,9 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
   }
   var LAPTOP='<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4.5" width="12" height="8" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.2 15.5h15.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
   // inline=true (cards on the board): the laptop pill sits in the same row as the category, so short cards keep room for the title
+  function lapText(s){return T(s.lap===2?'laptopPref':'laptop')}
   function tagsHTML(s,inline){
-    var lap=s.lap?'<span class="lap">'+LAPTOP+esc(T('laptop'))+'</span>':'';
+    var lap=s.lap?'<span class="lap">'+LAPTOP+esc(lapText(s))+'</span>':'';
     var h=inline?'':(lap?'<div>'+lap+'</div>':'');
     if(!s.tag&&!s.lvl&&!(inline&&lap)) return h;
     return h+'<div class="tags"><span class="tagl">'+(s.tag?'<span class="tag">'+esc(s.tag)+'</span>':'')+(inline?lap:'')+'</span>'+(s.lvl?'<span class="lvl basic">'+esc(s.lvl)+'</span>':'')+'</div>';
@@ -1316,7 +1322,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
         x.fillStyle='#fff';x.fillText(ss.tag,pillX+13,y+38);pillX+=tgW+10;
       }
       if(ss.lap){
-        var lt=T('laptop'),lpW=x.measureText(lt).width+48;
+        var lt=lapText(ss),lpW=x.measureText(lt).width+48;
         rr(x,pillX,y+24,lpW,27,13.5);x.fillStyle=hexA(col,.14);x.fill();
         x.strokeStyle=NAVY;x.lineWidth=1.6;                // small laptop icon
         rr(x,pillX+12,y+30.5,15,10,1.6);x.stroke();
@@ -1407,7 +1413,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
         lines.push(icsFold('DTEND:'+dtEnd));
         lines.push(icsFold('SUMMARY:'+icsEscape(sTitle(s))));
         var who=s.sp.map(function(k){return SPK[k][0]+' ('+SPK[k][1]+')'}).join('\n');
-        var info=[s.tag,s.lvl,s.lap?T('laptop'):''].filter(Boolean).join(' · ');
+        var info=[s.tag,s.lvl,s.lap?lapText(s):''].filter(Boolean).join(' · ');
         var desc=[info,who].filter(Boolean).join('\n');if(desc)lines.push(icsFold('DESCRIPTION:'+icsEscape(desc)));
         lines.push(icsFold('LOCATION:'+icsEscape(ROOMS[s.room]+' ('+ROOMV[lang][s.room]+'), '+T('venue'))));
         lines.push('END:VEVENT');

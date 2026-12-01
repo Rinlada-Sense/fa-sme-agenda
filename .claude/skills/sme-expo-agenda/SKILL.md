@@ -46,7 +46,7 @@ A bilingual (English/Thai) landing page for **FlowAccount's SME How to Scale Exp
 SPK = { SP01:['name','role, company'], ... }            // from the sheet's Speakers tab
 S = [{ id /*sheet Session ID, e.g. 'D1-01'*/, day, room /*0-3*/, slot /*start, 0-4*/, span /*1|2*/,
        tag /*category or '' for classroom blocks*/, lvl /*'' | 'Beginner' | 'Intermediate'*/,
-       lap /*1 = laptop required*/, sp /*[speaker ids]*/, t /*title as in the official agenda*/ }]
+       lap /*1 = laptop required, 2 = tablet or laptop preferred (sheet: Yes / Preferred)*/, sp /*[speaker ids]*/, t /*title as in the official agenda*/ }]
 ```
 - Ids ARE the sheet Session IDs, so pick tracking sends them as is (`SHEET_ID[id]=id`). Slots come from the sheet's Start slot column (no derivation).
 - Titles: the official agenda has one title per session (mostly Thai), so EN and TH show the same text. `sTitle()` still splits on ' : ' if an EN/TH pair is ever added.
@@ -54,7 +54,7 @@ S = [{ id /*sheet Session ID, e.g. 'D1-01'*/, day, room /*0-3*/, slot /*start, 0
 - Classroom blocks ("Classroom from Canva", "Coming Soon", "Classroom from LINE for Business") have no tag and no speakers.
 - Laptop pill: own line on tray cards, inline next to the category on board cards (`tagsHTML(s,true)`), inline in the image, and in the .ics description. TH text "นำโน้ตบุ๊กมาด้วย" is Claude's draft.
 - **Per-day slot times**: `SLOTS_BY`, `SLOTTXT_BY`, `SLOT_TIMES_BY`; `setDay()` swaps `SLOTS`/`SLOTTXT`. Day 2 starts at 10.00: its morning sessions are one 2-slot block (slots 0-1, label "10.00 – 12.15"); slot 1 has no starts, so `liveSlot(d,i)` makes the tray stepper skip it, the board shows one tall empty cell, and the image draws one "No session picked" row.
-- Room floor lines `ROOMV` (Room 1 Sasin Hall ชั้น 9, Room 2 Room 723 ชั้น 7, Room 3 Room 821 ชั้น 8, Room 4 Room 822 ชั้น 8) are used in Copy as text and the .ics location. `venue` is now "Sasin School of Management".
+- Room floor lines `ROOMV` (since the 1 Dec agenda: Room 1 Sasin Hall ชั้น 9 blue, Room 2 Room 821 ชั้น 8 orange, Room 3 Room 822 ชั้น 8 pink, Room 4 Room 723 ชั้น 7 green; `--r1..--r3` and `RCOL` follow this, and the deeper orange text rule is on `.card.r1`) are used in Copy as text and the .ics location. `venue` is now "Sasin School of Management".
 - Speaker avatars are still the generic icon (no photos yet).
 
 ## Header (the "KV" lockup)
