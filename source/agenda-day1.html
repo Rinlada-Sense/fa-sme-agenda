@@ -19,6 +19,7 @@
   --r1:#ff9b14; --r1b:#ff8200;
   --r2:#ff7ea0; --r2b:#ff6690;
   --r3:#14b58a; --r3b:#0c9a74;
+  --r4:#8a97a6; --r4b:#76849a;
   --blue:#4a76a3; --cyan:#2aa9d6; --ink:#1f2a37; --navy:#2d3a4a; --muted:#6b7a89;
   --line:#cfd8df; --ok:#14a36b; --bad:#e04a4a;
   --font:"Prompt","Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -115,10 +116,18 @@ h1 .star{width:.62em;height:auto;flex:none;align-self:flex-start;margin-top:-.02
 .tab[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .list{display:flex;flex-direction:column;gap:10px;max-height:58vh;overflow:auto;padding:3px}
 .empty{color:var(--muted);font-size:13.5px;padding:8px 2px}
+.brkbox{margin-top:12px;padding-top:12px;border-top:1px dashed #d5dde5}
+.brkbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;background:#eef1f4;color:var(--navy);font:600 14px/1.25 Prompt,sans-serif;padding:12px 14px;cursor:pointer;transition:background .15s}
+.brkbtn:hover{background:#e2e7ec}.brkbtn:focus-visible{outline:2px solid #1679a8;outline-offset:2px}
+.brkbtn svg{width:19px;height:19px;flex:none}
+.brkbox[hidden]{display:none}
+.placed .brkttl{display:flex;align-items:center;color:var(--navy)}.placed .brkttl span,.placed.long .ttl.brkttl span{display:flex;-webkit-line-clamp:unset;align-items:center;gap:8px}.placed .brkttl svg{width:22px;height:22px;flex:none;color:var(--r4b)}
+.tray.collapsed .brkbox{display:none}
+@media (max-width:860px){.brkbox{margin:8px 16px 0;padding-top:8px}.brkbtn{padding:9px 12px;font-size:13px}}
 
 /* session card */
 .card{--c:var(--r0);background:#fff;border:2px solid var(--c);border-radius:14px;padding:8px 9px 8px;display:flex;flex-direction:column;gap:6px;text-align:left;position:relative;min-width:0}
-.card.r0{--c:var(--r0)}.card.r1{--c:var(--r1)}.card.r2{--c:var(--r2)}.card.r3{--c:var(--r3)}
+.card.r0{--c:var(--r0)}.card.r1{--c:var(--r1)}.card.r2{--c:var(--r2)}.card.r3{--c:var(--r3)}.card.r4{--c:var(--r4)}
 .tagl{display:flex;align-items:center;gap:6px;min-width:0}
 .lap{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;max-width:100%;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--navy);font-size:10.5px;font-weight:600;line-height:1;padding:4px 9px 4px 7px;border-radius:999px;white-space:nowrap}
 .lap svg{width:14px;height:14px;flex:none;color:var(--navy)}
@@ -490,6 +499,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
         <button type="button" class="nav" id="nextSlot" aria-label="Later time">›</button>
       </div>
       <div class="list" id="list"></div>
+      <div class="brkbox" id="brkbox" hidden><button type="button" class="brkbtn" id="brkBtn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8h10v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8zM14 9h1.5a2 2 0 0 1 0 4H14M7 2.5c-.6.8.6 1.5 0 2.5M10.5 2.5c-.6.8.6 1.5 0 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="brkTxt">Take a break at Innovation Stage</span></button></div>
     </aside>
 
     <section>
@@ -526,8 +536,8 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
 <script>
 (function(){
   var KEY='sme-expo-agenda-v2';
-  var ROOMS=['Room 1','Room 2','Room 3','Room 4'];
-  var RCOL=['#0e9bd0','#ff9b14','#ff7ea0','#14b58a'];
+  var ROOMS=['Room 1','Room 2','Room 3','Room 4','Innovation Stage'];
+  var RCOL=['#0e9bd0','#ff9b14','#ff7ea0','#14b58a','#8a97a6'];
   // Slot times per day. Day 2 starts at 10.00 with one long morning block, so its slots 1 and 2 share one label.
   var SLOTS_BY={1:['9.00 –<br>10.30','10.45 –<br>12.15','13.00 –<br>14.30','14.45 –<br>16.15','16.30 –<br>18.00'],
                2:['10.00 –<br>12.15','','13.00 –<br>14.30','14.45 –<br>16.15','16.30 –<br>18.00']};
@@ -536,8 +546,8 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
   var SLOTS=SLOTS_BY[1],SLOTTXT=SLOTTXT_BY[1];   // the day on screen; setDay() switches them
   var GR=[2,3,5,6,7]; // grid row for each slot
   var DAYS={1:{title:'AGENDA DAY 1',date:'18 DEC',full:'18 Dec'},2:{title:'AGENDA DAY 2',date:'19 DEC',full:'19 Dec'}};
-  var ROOMV={en:['Sasin Hall, 9th floor','Room 821, 8th floor','Room 822, 8th floor','Room 723, 7th floor'],
-             th:['Sasin Hall ชั้น 9','Room 821 ชั้น 8','Room 822 ชั้น 8','Room 723 ชั้น 7']};
+  var ROOMV={en:['Sasin Hall, 9th floor','Room 821, 8th floor','Room 822, 8th floor','Room 723, 7th floor',''],
+             th:['Sasin Hall ชั้น 9','Room 821 ชั้น 8','Room 822 ชั้น 8','Room 723 ชั้น 7','']};
 
   // Agenda data, synced from the Google Sheet (Sessions + Speakers tabs). id = the sheet's Session ID.
   // room 0-3, slot 0-4 (start), span = number of slots, lvl '' = no level shown, lap 1 = laptop required, 2 = tablet or laptop preferred.
@@ -615,6 +625,12 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
   ];
   // a slot where no session starts (Day 2, 10.45) is only ever covered by a longer session
   function liveSlot(d,i){return S.some(function(x){return x.day===d&&x.slot===i})}
+  // "Take a break" is a pseudo-session per time slot (room 4 = Innovation Stage). It fills the slot like a session
+  // but is left out of the tray list, pick tracking and the calendar file.
+  var BRK={};
+  [1,2].forEach(function(d){for(var i=0;i<5;i++){if(!liveSlot(d,i))continue;
+    var b={id:'BRK'+d+'-'+i,day:d,room:4,slot:i,span:(i<4&&!liveSlot(d,i+1))?2:1,brk:1,tag:'',lvl:'',lap:0,sp:[],t:'Take a break : พักเบรก'};
+    BRK[d+'-'+i]=b;S.push(b)}});
 
   // ---------- language ----------
   var LANG_KEY='sme-expo-lang';
@@ -630,6 +646,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
       inRoom:function(r){return 'You are in '+r},
       taken:function(t){return 'You picked '+t+' for this time. Press × on it to change your mind.'},
       noneAt:'No sessions at this time.',
+      brkBtn:'Take a break at Innovation Stage', onBreak:'You are taking a break', brkTaken:'You are taking a break at this time. Press × on it to change your mind.',
       clash:function(t,w){return 'You already have “'+t+'” at '+w+'.'},
       added:function(w){return 'Added at '+w},
       moved:function(w){return 'This session runs at '+w+', so it went there.'},
@@ -673,6 +690,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
       inRoom:function(r){return 'คุณเลือก '+r+' แล้ว'},
       taken:function(t){return 'ช่วงนี้คุณเลือก '+t+' ไว้แล้ว กด × เพื่อเปลี่ยน'},
       noneAt:'ไม่มีหัวข้อในช่วงเวลานี้',
+      brkBtn:'พักเบรก แวะ Innovation Stage', onBreak:'คุณเลือกพักเบรกช่วงนี้', brkTaken:'ช่วงนี้คุณเลือกพักเบรกไว้แล้ว กด × เพื่อเปลี่ยน',
       clash:function(t,w){return 'เวลา '+w+' คุณเลือก “'+t+'” ไว้แล้ว'},
       added:function(w){return 'เพิ่มในช่วง '+w+' แล้ว'},
       moved:function(w){return 'หัวข้อนี้จัดไว้ช่วง '+w+' ระบบจึงวางให้ที่ช่วงนั้น'},
@@ -860,10 +878,11 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
     var own=ownerAt(tslot);
     $('slotTime').textContent=SLOTTXT[tslot];
     $('prevSlot').disabled=stepSlot(-1)<0;$('nextSlot').disabled=stepSlot(1)<0;
-    var items=avail.filter(function(s){return s.slot===tslot});
-    $('slotMeta').textContent=own?T('inRoom')(ROOMS[own.room]):(T('count')(items.length)+(!items.length?'':(mq.matches?T('dragMob'):(COARSE?T('dragTouch'):T('dragDesk')))));
+    var items=avail.filter(function(s){return s.slot===tslot&&!s.brk});
+    var bk=BRK[day+'-'+tslot];$('brkbox').hidden=!!own||!bk;$('brkTxt').textContent=T('brkBtn');
+    $('slotMeta').textContent=own?(own.brk?T('onBreak'):T('inRoom')(ROOMS[own.room])):(T('count')(items.length)+(!items.length?'':(mq.matches?T('dragMob'):(COARSE?T('dragTouch'):T('dragDesk')))));
     list.innerHTML='';
-    if(!items.length) list.innerHTML='<div class="empty">'+(own?T('taken')(short(sTitle(own))):T('noneAt'))+'</div>';
+    if(!items.length) list.innerHTML='<div class="empty">'+(own?(own.brk?T('brkTaken'):T('taken')(short(sTitle(own)))):T('noneAt'))+'</div>';
     items.forEach(function(s){
       var b=document.createElement('div');
       b.className='card tcard r'+s.room;
@@ -902,7 +921,8 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
       el.className='card placed r'+s.room+(s.span===2?' long':'');
       el.draggable=!mq.matches&&!COARSE;
       el.style.gridRow=GR[st]+' / span '+s.span;
-      el.innerHTML=tagsHTML(s,true)+'<div class="ttl"><span>'+esc(sTitle(s))+'</span></div>'+speakers(s.sp,ROOMS[s.room]);
+      el.innerHTML=s.brk?'<div class="ttl brkttl"><span>'+$('brkBtn').querySelector('svg').outerHTML+esc(sTitle(s))+'</span></div><span class="rm">'+ROOMS[s.room]+'</span>'
+        :tagsHTML(s,true)+'<div class="ttl"><span>'+esc(sTitle(s))+'</span></div>'+speakers(s.sp,ROOMS[s.room]);
       var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label',T('removeAria')+': '+sTitle(s));x.textContent='×';
       x.addEventListener('click',function(e){e.stopPropagation();removeWithUndo(id);if(e.detail===0)focusTray()});
       el.appendChild(x);
@@ -1088,7 +1108,8 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
   // Sends: day, the sheet session ID in each of the 5 slots, which button, language, device and a random browser ID.
   var PICKS_URL='https://script.google.com/macros/s/AKfycbwnhrL2LgctD4M5sWFt1Y8S5pUlmPwbKTHc03VhCvtlEKSuyQub2SRzhxrjCtvnpsRd/exec';
   var SHEET_ID={};
-  S.forEach(function(s){SHEET_ID[s.id]=s.id});
+  S.forEach(function(s){if(!s.brk)SHEET_ID[s.id]=s.id});
+  $('brkBtn').addEventListener('click',function(){var b=BRK[day+'-'+tslot];if(b&&put(b.id,null))focusTray()});
   var sentPicks={};
   function browserId(){
     try{var k='sme-expo-cid',v=localStorage.getItem(k);
@@ -1130,7 +1151,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
     ids.forEach(function(id){var s=byId(id),st=pl[id];
       var tx=SLOTTXT_BY[d],end=tx[st+s.span-1].split(' – ')[1];
       var who=s.sp.map(function(k){return SPK[k][0]}).join(', ');
-      lines.push(tx[st].split(' – ')[0]+' – '+end+'  '+ROOMS[s.room]+' ('+ROOMV[lang][s.room]+')  '+sTitle(s)+(who?' – '+who:''))});
+      lines.push(tx[st].split(' – ')[0]+' – '+end+'  '+ROOMS[s.room]+(ROOMV[lang][s.room]?' ('+ROOMV[lang][s.room]+')':'')+'  '+sTitle(s)+(who?' – '+who:''))});
     });
     if(!any){toast(T('addFirst'));return}
     var t=lines.join('\n');
@@ -1402,6 +1423,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
       var ymd=DAY_YMD[d],ids=Object.keys(PLAN[d]).sort(function(a,b){return PLAN[d][a]-PLAN[d][b]});
       ids.forEach(function(id){
         var s=byId(id),start=PLAN[d][id];
+        if(s.brk)return;
         var t1=SLOT_TIMES_BY[d][start],t2=SLOT_TIMES_BY[d][start+s.span-1];
         var dtStart=icsStamp(ymd[0],ymd[1],ymd[2],t1[0],t1[1]);
         var dtEnd=icsStamp(ymd[0],ymd[1],ymd[2],t2[2],t2[3]);
