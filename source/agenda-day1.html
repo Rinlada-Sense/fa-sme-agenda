@@ -996,7 +996,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
       function begin(ev){
         on=true;node.classList.remove('pressing');
         try{node.setPointerCapture(pid)}catch(z){}
-        pBegin(node,id,ev);
+        pBegin(node,typeof id==='function'?id():id,ev);
       }
       if(mode==='hold'&&touch){node.classList.add('pressing');hold=setTimeout(function(){if(!on)begin(last)},240)}
       function mv(ev){
@@ -1109,7 +1109,15 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
   var PICKS_URL='https://script.google.com/macros/s/AKfycbwnhrL2LgctD4M5sWFt1Y8S5pUlmPwbKTHc03VhCvtlEKSuyQub2SRzhxrjCtvnpsRd/exec';
   var SHEET_ID={};
   S.forEach(function(s){if(!s.brk)SHEET_ID[s.id]=s.id});
-  $('brkBtn').addEventListener('click',function(){var b=BRK[day+'-'+tslot];if(b&&put(b.id,null))focusTray()});
+  $('brkBtn').addEventListener('click',function(){if(justDragged)return;var b=BRK[day+'-'+tslot];if(b&&put(b.id,null))focusTray()});
+  // the break button can also be dragged onto a time slot, like a session card
+  (function(){
+    var bb=$('brkBtn'),cur=function(){var b=BRK[day+'-'+tslot];return b?b.id:null};
+    bb.draggable=!mq.matches&&!COARSE;
+    bb.addEventListener('dragstart',function(e){var id=cur();if(!id){e.preventDefault();return}startDrag(e,id)});
+    bb.addEventListener('dragend',endDrag);
+    if(mq.matches||COARSE)bindPDrag(bb,cur,'hold');
+  })();
   var sentPicks={};
   function browserId(){
     try{var k='sme-expo-cid',v=localStorage.getItem(k);
