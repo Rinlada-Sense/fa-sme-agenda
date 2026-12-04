@@ -278,7 +278,7 @@ html[data-lang="th"] .dragging-now .cell::after{content:"";opacity:0}
   .panel{border-radius:22px;padding:14px}
   .scroll{overflow:visible}
   .boardwrap{border-radius:22px;padding:18px 16px 20px}
-  .board{--H:142px;gap:16px;grid-template-rows:0 repeat(2,minmax(var(--H),auto)) auto repeat(3,minmax(var(--H),auto))}
+  .board{--H:104px;gap:12px;grid-template-rows:0 repeat(2,minmax(var(--H),auto)) auto repeat(3,minmax(var(--H),auto))}
   .lapband{height:26px;font-size:12px;gap:6px}.lapband svg{width:16px;height:16px}
   .card:has(>.lapband){padding-top:36px!important}
   .line{margin-top:-9px}
@@ -362,8 +362,10 @@ html[data-lang="th"] .dragging-now .cell::after{content:"";opacity:0}
   .tray .tcard .sp small{display:none}
   .tray .tcard .av{width:24px;height:24px}.tray .tcard .av svg{width:16px;height:16px}
   .tray .tcard .sp b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tray .tcard .spk{padding-right:56px;margin-top:0;gap:4px 10px}
-  .tray .tcard .rm{bottom:10px;right:12px}
+  .tray .tcard .spk{padding-right:0;margin-top:0;gap:4px 10px;flex-wrap:nowrap}
+  .tray .tcard .sp{flex:1;min-width:0}
+  .tray .tcard .rm{position:static;margin-left:auto;flex:none}
+  .tray .tcard .ttl{-webkit-line-clamp:1}
   .brkbtn{padding:7px 12px}
   .dragging-now .tray .tcard,.dragging-now .placed{touch-action:none}
   .dragging-now,.dragging-now body{overflow:hidden}
