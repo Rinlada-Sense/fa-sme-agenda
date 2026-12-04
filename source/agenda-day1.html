@@ -131,6 +131,11 @@ h1 .star{width:.62em;height:auto;flex:none;align-self:flex-start;margin-top:-.02
 .tagl{display:flex;align-items:center;gap:6px;min-width:0}
 .lap{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;max-width:100%;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--navy);font-size:10.5px;font-weight:600;line-height:1;padding:4px 9px 4px 7px;border-radius:999px;white-space:nowrap}
 .lap svg{width:14px;height:14px;flex:none;color:var(--navy)}
+.lapband{position:absolute;top:0;left:0;right:0;height:32px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:12px 12px 0 0;background:#e6f6fe;color:#4a90c0;font:700 13.5px/1 Prompt,sans-serif;white-space:nowrap;pointer-events:none}
+.lapband svg{width:18px;height:18px;flex:none}
+.lapband.l2{background:#eceff2;color:#8793a0}
+.card:has(>.lapband){padding-top:48px!important}
+.placed .x{z-index:3}
 .placed .lap{font-size:11.5px}
 .placed.long .tags{padding-right:14px}
 .tags{display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:6px;min-width:0}
@@ -154,7 +159,15 @@ h1 .star{width:.62em;height:auto;flex:none;align-self:flex-start;margin-top:-.02
 
 .tcard{cursor:grab;width:100%;font-family:inherit}
 .tcard:active{cursor:grabbing}
-.tcard .ttl{-webkit-line-clamp:2}
+.tcard .ttl{-webkit-line-clamp:3}
+.tcard{gap:10px;padding-bottom:12px}
+.tcard .spk{padding-right:64px;margin-top:2px}
+.tcard .av{width:30px;height:30px}.tcard .av svg{width:20px;height:20px}
+.tcard .sp{gap:8px}
+.tcard .sp b{font-size:12.5px;line-height:1.2}
+.tcard .sp small{font-size:11px;line-height:1.2}
+.tcard .rm{position:absolute;right:14px;bottom:12px;margin:0}
+.tcard .lap{font-size:11.5px}
 .tcard .meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
 .meta .when{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--c);white-space:nowrap}
 .meta .when svg{width:12px;height:12px;flex:none}
@@ -171,7 +184,7 @@ h1 .star{width:.62em;height:auto;flex:none;align-self:flex-start;margin-top:-.02
 .board{
   display:grid;
   grid-template-columns:96px minmax(0,1fr);
-  grid-template-rows:0 repeat(2,var(--H)) auto repeat(3,var(--H));
+  grid-template-rows:0 repeat(2,minmax(var(--H),auto)) auto repeat(3,minmax(var(--H),auto));
   gap:18px;position:relative;
 }
 .timehead,.rh{display:none}
@@ -187,11 +200,12 @@ html[data-lang="th"] .dragging-now .cell::after{content:"";opacity:0}
 .cell.sel{border-style:solid;border-color:#9fc6dd;background:#f1f8fc}
 .dragging-now .cell{border-style:solid;border-color:var(--cyan);background:#eaf7fc}
 .dragging-now .cell::after{content:"";opacity:0}
-.placed{grid-column:2;z-index:2;cursor:grab;box-shadow:0 6px 14px rgba(40,100,140,.12);animation:pop .18s ease-out;padding:10px 44px 10px 12px;gap:7px;justify-content:center}
+.placed{grid-column:2;z-index:2;cursor:grab;box-shadow:0 6px 14px rgba(40,100,140,.12);animation:pop .18s ease-out;padding:16px 48px 16px 18px;gap:10px;justify-content:center}
 .placed .ttl{-webkit-line-clamp:2;font-size:17px;line-height:1.3}
-.placed.long{padding:12px 30px 10px 12px}
+.placed.long{padding:16px 34px 16px 18px;gap:12px;justify-content:flex-start}
 .placed.long .tags{padding-right:0}
-.placed.long .ttl{flex:1;display:flex;align-items:center;-webkit-line-clamp:unset;font-size:16px;text-align:left}
+.placed.long .ttl{flex:none;display:flex;align-items:center;-webkit-line-clamp:unset;font-size:16px;text-align:left}
+.placed.long .spk{margin-top:0}
 .placed.long .ttl span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
 .placed.dragging{opacity:.35}
 .placed .x{position:absolute;top:6px;right:8px;width:26px;height:26px;border-radius:50%;border:0;background:#eef2f5;color:var(--navy);cursor:pointer;font-size:21px;line-height:1;padding:0 0 2px;display:grid;place-items:center}
@@ -264,7 +278,9 @@ html[data-lang="th"] .dragging-now .cell::after{content:"";opacity:0}
   .panel{border-radius:22px;padding:14px}
   .scroll{overflow:visible}
   .boardwrap{border-radius:22px;padding:18px 16px 20px}
-  .board{--H:142px;gap:16px;grid-template-rows:0 repeat(2,var(--H)) auto repeat(3,var(--H))}
+  .board{--H:142px;gap:16px;grid-template-rows:0 repeat(2,minmax(var(--H),auto)) auto repeat(3,minmax(var(--H),auto))}
+  .lapband{height:26px;font-size:12px;gap:6px}.lapband svg{width:16px;height:16px}
+  .card:has(>.lapband){padding-top:36px!important}
   .line{margin-top:-9px}
   html[data-lang="th"] .cell::after{content:"กดค้างที่การ์ด แล้วลากมาวางที่นี่"}
   .dragging-now .cell::after,html[data-lang="th"] .dragging-now .cell::after{content:"";opacity:0}
@@ -278,7 +294,8 @@ html[data-lang="th"] .dragging-now .cell::after{content:"";opacity:0}
   .placed .rm{right:15px;bottom:11px}
   .placed{gap:5px;justify-content:safe center}
   .placed .spk{padding-right:58px;margin-right:-35px;flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:3px}
-  .placed .sp b,.placed .sp small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .placed .sp b,.placed .sp small{white-space:normal;overflow:visible;text-overflow:clip}
+  .placed .ttl{-webkit-line-clamp:4}
   .placed .tags,.placed .tagl{flex-wrap:wrap;justify-content:flex-start;row-gap:5px}
   .placed .tag,.placed .lap,.placed .lvl{flex-shrink:0}
   .placed .x{top:4px;right:8px;width:30px;height:30px;font-size:24px}
@@ -639,7 +656,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
   try{var lv=localStorage.getItem(LANG_KEY);if(lv==='th'||lv==='en')lang=lv}catch(e){}
   var L={
     en:{
-      day:'Day', myDay:'My Day', time:'Time', venue:'Sasin School of Management', laptop:'Laptop required', laptopPref:'Tablet or laptop preferred', cpd:function(n){return 'CPD: '+n+' hours (other)'},
+      day:'Day', myDay:'My Day', time:'Time', venue:'Sasin School of Management', laptop:'Laptop Required', laptopPref:'Tablet or Laptop Preferred', cpd:function(n){return 'CPD: '+n+' hours (other)'},
       lunch:'Lunch Break (12.15 - 13.00)', langName:'ENG', langAria:'Switch to Thai',
       planned:function(n){return n+' of 5 planned'},
       count:function(n){return n+' session'+(n===1?'':'s')},
@@ -683,7 +700,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
       removeAria:'Remove session'
     },
     th:{
-      day:'Day', myDay:'My Day', time:'เวลา', venue:'Sasin School of Management', laptop:'นำโน้ตบุ๊กมาด้วย', laptopPref:'แนะนำให้นำแท็บเล็ตหรือโน้ตบุ๊กมา', cpd:function(n){return 'CPD ชั่วโมงอื่นๆ '+n+' ชั่วโมง'},
+      day:'Day', myDay:'My Day', time:'เวลา', venue:'Sasin School of Management', laptop:'Laptop Required', laptopPref:'Tablet or Laptop Preferred', cpd:function(n){return 'CPD ชั่วโมงอื่นๆ '+n+' ชั่วโมง'},
       lunch:'พักกลางวัน (12.15 - 13.00)', langName:'ไทย', langAria:'เปลี่ยนเป็นภาษาอังกฤษ',
       planned:function(n){return 'เลือกแล้ว '+n+' จาก 5 ช่วง'},
       count:function(n){return n+' หัวข้อ'},
@@ -782,11 +799,10 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
   var CHECK='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/><path d="M6.3 10.2l2.4 2.4 5-5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function lapText(s){return T(s.lap===2?'laptopPref':'laptop')}
   function tagsHTML(s,inline){
-    var lap=s.lap?'<span class="lap">'+LAPTOP+esc(lapText(s))+'</span>':'';
+    var band=s.lap?'<div class="lapband l'+s.lap+'">'+LAPTOP+esc(lapText(s))+'</div>':'';
     var cpd=s.cpd?'<div><span class="lap cpd">'+CHECK+esc(T('cpd')(s.cpd))+'</span></div>':'';
-    var h=inline?'':(lap?'<div>'+lap+'</div>':'');
-    if(!s.tag&&!s.lvl&&!(inline&&lap)) return h;
-    return h+'<div class="tags"><span class="tagl">'+(s.tag?'<span class="tag">'+esc(s.tag)+'</span>':'')+(inline?lap:'')+'</span>'+(s.lvl?'<span class="lvl basic">'+esc(s.lvl)+'</span>':'')+'</div>'+cpd;
+    if(!s.tag&&!s.lvl) return band+cpd;
+    return band+'<div class="tags"><span class="tagl">'+(s.tag?'<span class="tag">'+esc(s.tag)+'</span>':'')+'</span>'+(s.lvl?'<span class="lvl basic">'+esc(s.lvl)+'</span>':'')+'</div>'+cpd;
   }
 
   // ---------- rules ----------
@@ -894,7 +910,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
     var own=ownerAt(tslot);
     $('slotTime').textContent=SLOTTXT[tslot];
     $('prevSlot').disabled=stepSlot(-1)<0;$('nextSlot').disabled=stepSlot(1)<0;
-    var items=avail.filter(function(s){return s.slot===tslot&&!s.brk});
+    var items=avail.filter(function(s){return s.slot===tslot&&!s.brk}).sort(function(a,b){return a.room-b.room});
     var bk=BRK[day+'-'+tslot];$('brkbox').hidden=!!own||!bk;$('brkTxt').textContent=T('brkBtn');
     $('slotMeta').textContent=own?(own.brk?T('onBreak'):T('inRoom')(ROOMS[own.room])):(T('count')(items.length)+(!items.length?'':(mq.matches?T('dragMob'):(COARSE?T('dragTouch'):T('dragDesk')))));
     list.innerHTML='';
@@ -904,7 +920,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
       b.className='card tcard r'+s.room;
       b.draggable=!mq.matches&&!COARSE;b.tabIndex=0;b.setAttribute('role','button');
       if(mq.matches||COARSE)bindPDrag(b,s.id,'hold');
-      b.innerHTML=tagsHTML(s)+'<div class="ttl">'+esc(sTitle(s))+'</div><div class="meta">'+whenHTML(s)+'<span>'+ROOMS[s.room]+'</span></div>';
+      b.innerHTML=tagsHTML(s,true)+'<div class="ttl">'+esc(sTitle(s))+'</div>'+speakers(s.sp,ROOMS[s.room]);
       b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(put(s.id,null))focusTray()}});
       b.addEventListener('click',function(){
         if(justDragged)return;
@@ -1047,7 +1063,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
   function pBegin(node,id,ev){
     var s=byId(id);
     var g=document.createElement('div');g.className='card dghost r'+s.room;
-    g.innerHTML=tagsHTML(s)+'<div class="ttl">'+esc(short(s.t))+'</div>';
+    g.innerHTML=tagsHTML(s,true)+'<div class="ttl">'+esc(short(s.t))+'</div>';
     document.body.appendChild(g);
     pd={id:id,node:node,g:g,x:ev.clientX,y:ev.clientY,hot:null,since:0,raf:0,wasPlaced:placed[id]!==undefined};
     var src=node.closest('.tcard,.placed')||node;src.classList.add('dragging');
@@ -1237,7 +1253,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
         if(o&&map[o.id]===s){
           m.font='500 21px '+FAM;
           var lines=wrap(m,sTitle(o),CW-64,o.span===2?5:3);
-          var h=(o.tag||o.lvl||o.lap?24+27+16:28)+(o.cpd?32:0)+lines.length*30+20+Math.max(1,o.sp.length)*46+22;
+          var h=(o.tag||o.lvl?24+27+16:28)+(o.lap?40:0)+(o.cpd?32:0)+lines.length*30+20+Math.max(1,o.sp.length)*46+22;
           rows.push({type:'s',sess:o,lines:lines,slot:s,tx:tx,h:Math.max(h,166)});
           picked+=o.span;s+=o.span;
         }else{var two=s<4&&!liveSlot(d,s+1)&&!own(s+1);rows.push({type:'free',slot:s,tx:tx,two:two,h:84});s+=two?2:1}
@@ -1355,24 +1371,29 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
       x.save();x.shadowColor='rgba(40,100,140,.13)';x.shadowBlur=14;x.shadowOffsetY=5;
       rr(x,cx,y,CW,r.h,20);x.fillStyle='#fff';x.fill();x.restore();
       rr(x,cx,y,CW,r.h,20);x.save();x.clip();
-      x.fillStyle=hexA(col,.08);x.fillRect(cx,y,CW,r.h);x.restore();
+      x.fillStyle=hexA(col,.08);x.fillRect(cx,y,CW,r.h);
+      if(ss.lap){x.fillStyle=ss.lap===2?'#eceff2':'#e6f6fe';x.fillRect(cx,y,CW,40)}
+      x.restore();
       rr(x,cx,y,CW,r.h,20);x.strokeStyle=col;x.lineWidth=2.5;x.stroke();
+      var y0=y;
+      if(ss.lap){
+        var lcol=ss.lap===2?'#8793a0':'#4a90c0',lt=lapText(ss);
+        x.font='700 17px '+FAM;x.textAlign='left';
+        var ltw=x.measureText(lt).width,lsx=cx+CW/2-(26+ltw)/2,lcy=y+21;
+        x.strokeStyle=lcol;x.lineWidth=1.8;
+        rr(x,lsx+3,lcy-9,15,10.5,1.6);x.stroke();
+        x.beginPath();x.moveTo(lsx,lcy+4.5);x.lineTo(lsx+21,lcy+4.5);x.stroke();
+        x.fillStyle=lcol;x.fillText(lt,lsx+26,lcy);
+        y+=40;
+      }
 
-      var ix=cx+p,pillX=ix,hasRow=ss.tag||ss.lvl||ss.lap;
+      var ix=cx+p,pillX=ix,hasRow=ss.tag||ss.lvl;
       // category, laptop and level pills
       x.font='600 14px '+FAM;x.textAlign='left';
       if(ss.tag){
         var tgW=x.measureText(ss.tag).width+26;
         rr(x,pillX,y+24,tgW,27,13.5);x.fillStyle=col;x.fill();
         x.fillStyle='#fff';x.fillText(ss.tag,pillX+13,y+38);pillX+=tgW+10;
-      }
-      if(ss.lap){
-        var lt=lapText(ss),lpW=x.measureText(lt).width+48;
-        rr(x,pillX,y+24,lpW,27,13.5);x.fillStyle=hexA(col,.14);x.fill();
-        x.strokeStyle=NAVY;x.lineWidth=1.6;                // small laptop icon
-        rr(x,pillX+12,y+30.5,15,10,1.6);x.stroke();
-        x.beginPath();x.moveTo(pillX+10,y+44);x.lineTo(pillX+29,y+44);x.stroke();
-        x.fillStyle=NAVY;x.fillText(lt,pillX+35,y+38);
       }
       if(ss.lvl){
         var lvW=x.measureText(ss.lvl).width+28,lx=cx+CW-p-lvW;
@@ -1411,7 +1432,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
       }
       x.textAlign='right';x.fillStyle=col;x.font='600 16px '+FAM;
       x.fillText(ROOMS[ss.room],cx+CW-p,sy+18);
-      y+=r.h+RG;
+      y=y0+r.h+RG;
     });
     top+=g.h;
     });
