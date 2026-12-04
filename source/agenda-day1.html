@@ -366,7 +366,12 @@ html[data-lang="th"] .dragging-now .cell::after{content:"";opacity:0}
   .tray .tcard .sp{flex:1;min-width:0}
   .tray .tcard .rm{position:static;margin-left:auto;flex:none}
   .tray .tcard .ttl{-webkit-line-clamp:1}
-  .brkbtn{padding:7px 12px}
+  .brkbtn{padding:6px 12px;font-size:12.5px}
+  .tray .slotlabel span{display:none}
+  .tray .slotlabel b{font-size:17px}
+  .tray .slotnav{margin:2px 16px 6px}
+  .tray .slotnav .nav{width:30px;height:30px}
+  .brkbox{margin:6px 16px 0;padding-top:6px}
   .dragging-now .tray .tcard,.dragging-now .placed{touch-action:none}
   .dragging-now,.dragging-now body{overflow:hidden}
   .tray .empty{padding:10px 2px}
@@ -663,7 +668,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
 
   // ---------- language ----------
   var LANG_KEY='sme-expo-lang';
-  var lang='en';
+  var lang='th';
   try{var lv=localStorage.getItem(LANG_KEY);if(lv==='th'||lv==='en')lang=lv}catch(e){}
   var L={
     en:{
