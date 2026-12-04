@@ -479,6 +479,10 @@ html.touch[data-lang="th"] body:not(.dragging-now) .cell::after{content:"กด�
 html.touch .tcard,html.touch .placed{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* the break button is held and dragged like a session card, so the browser must not scroll or select on it */
+@media (max-width:860px),(pointer:coarse){.brkbtn{touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}}
+.dragging-now .brkbtn{touch-action:none}
+.brkbtn.pressing{transform:scale(.97);transition:transform .2s cubic-bezier(.16,1,.3,1)}
 </style>
 </head>
 <body>
