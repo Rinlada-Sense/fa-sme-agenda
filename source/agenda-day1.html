@@ -40,7 +40,7 @@ button,input,select{font:inherit;color:inherit}
 
 /* ===== KV header ===== */
 .logo{display:block}
-.kv{--u:calc(min(100vw,1292px)/1292);--tfs:max(30px,calc(var(--u)*104));--sgap:calc(var(--u)*18);position:relative;display:flex;flex-direction:column;align-items:center;padding-top:60px;margin:0 0 22px;text-align:center}
+.kv{--u:calc(min(100vw,1292px)/1292);--tfs:max(30px,calc(var(--u)*104));--sgap:calc(var(--u)*18);position:relative;display:flex;flex-direction:column;align-items:center;padding-top:24px;margin:0 0 22px;text-align:center}
 .kvstack{display:flex;flex-direction:column;align-items:stretch;width:calc(var(--tfs)*8.111 + var(--sgap));max-width:100%;gap:calc(var(--u)*56)}
 /* the lockup is exactly as wide as the AGENDA DAY title below it */
 .kvtop{display:grid;grid-template-columns:minmax(0,312fr) minmax(0,48fr) minmax(2px,5fr) minmax(0,48fr) minmax(0,660fr);align-items:center;width:0;min-width:100%;text-align:left}
@@ -77,9 +77,9 @@ h1 .star{width:.62em;height:auto;flex:none;align-self:flex-start;margin-top:-.02
 .daytabs button{width:100%;border:2px solid #fff;background:rgba(255,255,255,.92);color:var(--blue);border-radius:16px;padding:12px 20px;font-weight:600;font-size:17px;display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:9px;line-height:1.15;box-shadow:0 6px 18px rgba(42,169,214,.2);cursor:pointer}
 .daytabs button span{font-size:13px;font-weight:500;opacity:.8}
 .daytabs button[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.kvright{position:absolute;top:0;right:0}
-.langbtn{display:inline-flex;align-items:center;gap:9px;border:0;background:#fff;color:var(--ink);border-radius:999px;padding:6px 18px 6px 6px;font-weight:700;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(40,100,140,.16)}
-.langbtn .flag{width:28px;height:28px;flex:none;border-radius:50%;box-shadow:0 0 0 1px rgba(20,60,90,.12) inset;display:block}
+.langrow{display:flex;justify-content:center;margin:12px 0 4px}
+.langbtn{display:inline-flex;align-items:center;gap:9px;border:0;background:#fff;color:var(--ink);border-radius:50%;padding:5px;font-weight:700;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(40,100,140,.12);opacity:.75}
+.langbtn .flag{width:30px;height:30px;flex:none;border-radius:50%;box-shadow:0 0 0 1px rgba(20,60,90,.12) inset;display:block}
 .langbtn:hover{box-shadow:0 8px 20px rgba(40,100,140,.24)}
 .langbtn:active{transform:translateY(1px)}
 @media (max-width:860px){.daytabs{gap:10px;margin:0 0 14px}.daytabs button{padding:10px 8px;gap:7px;font-size:16px}.daytabs button span{font-size:12px}}
@@ -266,9 +266,8 @@ html[data-lang="th"] .dragging-now .cell::after{content:"";opacity:0}
 }
 @media (max-width:900px){
   .kv{gap:10px;margin:2px 0 12px}
-  .kvright{position:absolute;top:0;right:0}
-  .langbtn{padding:5px 14px 5px 5px;font-size:13.5px;gap:7px}
-  .langbtn .flag{width:24px;height:24px}
+  .langbtn{padding:4px}
+  .langbtn .flag{width:26px;height:26px}
   .kv>div:empty{display:none}
   .logo{align-items:center}
 }
@@ -324,7 +323,7 @@ html[data-lang="th"] .dragging-now .cell::after{content:"";opacity:0}
 @media (max-width:860px){
   .page{padding-bottom:270px}
   .kv{gap:10px;margin:0 0 10px}
-  .kv{padding-top:52px}
+  .kv{padding-top:20px}
   .kv{--tfs:clamp(28px,8.6vw,60px);--sgap:10px}
   .date{font-size:16px;padding:3px 18px}
   .daytabs{margin-bottom:12px}
@@ -503,7 +502,6 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
       <div class="date" id="dayDate" hidden>18 DEC</div>
     </div>
     </div>
-    <div class="kvright"><button type="button" class="langbtn" id="langBtn" aria-label="Switch language"></button></div>
   </header>
 
   <section class="intro" id="intro" aria-labelledby="introT"><div class="intro-in">
@@ -550,6 +548,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
         <button class="tbtn" id="clear"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.9-4.4M16 3.5V7h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reset</span></button>
       </div>
       <p class="privnote" id="privNote"></p>
+      <div class="langrow"><button type="button" class="langbtn" id="langBtn" aria-label="Switch language"></button></div>
     </section>
   </div>
 </div>
@@ -1603,7 +1602,7 @@ html.touch.dragging-now .tcard,html.touch.dragging-now .placed{touch-action:none
   function applyLang(){
     document.documentElement.lang=lang;
     document.documentElement.setAttribute('data-lang',lang);
-    $('langBtn').innerHTML=FLAG[lang]+'<span>'+T('langName')+'</span>';
+    $('langBtn').innerHTML=FLAG[lang];
     $('langBtn').setAttribute('aria-label',T('langAria'));
     $('clear').querySelector('span').textContent=T('clear');
     $('copy').querySelector('span').textContent=T('copy');
